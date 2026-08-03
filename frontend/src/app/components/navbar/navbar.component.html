@@ -1,0 +1,51 @@
+<header class="relative z-50 border border-gray-700 bg-white">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+    
+    <!-- IZQUIERDA -->
+    <div class="flex items-center gap-3">
+      <button
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-600 shadow-sm hover:bg-slate-50 md:hidden"
+        (click)="toggleSidebar.emit()">
+
+        <span class="sr-only">Abrir menú</span>
+
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2"
+          class="h-5 w-5">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <div class="h-10 w-10 rounded-2xl bg-[#E98B09] text-white grid place-items-center text-lg font-bold">
+        S
+      </div>
+
+      <div>
+        <p class="text-sm font-semibold">Sistema de Dotación</p>
+        <p class="text-xs text-slate-500">Panel administrativo</p>
+      </div>
+    </div>
+
+    <!-- ✅ LOGO RESPONSIVE -->
+    <div class="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 pointer-events-none">
+      <img 
+        src="assets/img/logo.png" 
+        alt="Logo"
+        class="h-16 sm:h-20 md:h-28 lg:h-36 xl:h-44 object-contain" 
+      />
+    </div>
+
+    <!-- DERECHA -->
+    <nav class="hidden md:flex items-center">
+      <a
+        routerLink="/login"
+        routerLinkActive="text-sky-600"
+        class="flex items-center justify-center px-5 py-2.5 bg-[#E98B09] text-white font-semibold rounded-xl shadow-md hover:bg-[#CC7500] transition">
+        Cerrar sesión
+      </a>
+    </nav>
+
+  </div>
+</header>

@@ -1,0 +1,209 @@
+<div class="space-y-6">
+
+  <!-- HEADER -->
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h1 class="text-3xl font-bold text-slate-900">Stock</h1>
+      <p class="mt-2 text-slate-600">
+        Gestiona el inventario por producto, talla y cantidad.
+      </p>
+    </div>
+  </div>
+
+  <!-- MENSAJE -->
+  <div *ngIf="message"
+       class="rounded-3xl border px-4 py-3 text-sm"
+       [ngClass]="messageType === 'success'
+        ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+        : 'border-rose-200 bg-rose-50 text-rose-800'">
+    {{ message }}
+  </div>
+
+  <div class="grid gap-6 xl:grid-cols-[1fr_420px]">
+
+    <!-- ✅ AGREGAR PRODUCTO -->
+    <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h2 class="text-xl font-semibold text-slate-900">Agregar Producto</h2>
+      <p class="mt-2 text-sm text-slate-500">
+        Si el producto ya existe, la cantidad se suma al inventario actual.
+      </p>
+
+      <form class="mt-6 space-y-4" (ngSubmit)="addStock()">
+
+        <!-- PRODUCTO -->
+        <div>
+          <label class="mb-2 block text-sm font-medium text-slate-700">
+            Producto
+          </label>
+
+          <select
+            class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3"
+            [(ngModel)]="newProduct.producto"
+            name="producto"
+            (ngModelChange)="onAddProductChange()"
+            required>
+
+            <option value="">Selecciona producto</option>
+            <option *ngFor="let item of itemOptions" [value]="item">
+              {{ item }}
+            </option>
+
+          </select>
+        </div>
+
+        <!-- ✅ TALLA (SOLO SI APLICA) -->
+        <div *ngIf="!isProductoSinTalla()">
+          <label class="mb-2 block text-sm font-medium text-slate-700">
+            Talla
+          </label>
+
+          <select
+            class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3"
+            [(ngModel)]="newProduct.talla"
+            name="talla"
+            required>
+
+            <option value="">Selecciona talla</option>
+            <option *ngFor="let talla of addTallas" [value]="talla">
+              {{ talla }}
+            </option>
+
+          </select>
+        </div>
+
+        <!-- CANTIDAD -->
+        <div>
+          <label class="mb-2 block text-sm font-medium text-slate-700">
+            Cantidad
+          </label>
+
+          <input
+            type="number"
+            min="1"
+            [(ngModel)]="newProduct.cantidad"
+            name="cantidad"
+            class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3"
+            required />
+        </div>
+
+        <!-- BOTÓN -->
+        <button
+          type="submit"
+          class="w-full rounded-2xl bg-[#E98B09] px-4 py-3 text-white font-semibold hover:bg-[#CC7500]">
+          Agregar al stock
+        </button>
+
+      </form>
+    </section>
+
+    <!-- ✅ RETIRAR PRODUCTO -->
+    <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h2 class="text-xl font-semibold text-slate-900">Retirar producto</h2>
+      <p class="mt-2 text-sm text-slate-500">
+        Selecciona el producto y define la cantidad a retirar.
+      </p>
+
+      <form class="mt-6 space-y-4" (ngSubmit)="withdrawStock()">
+
+        <!-- PRODUCTO -->
+        <div>
+          <label class="mb-2 block text-sm font-medium text-slate-700">
+            Producto
+          </label>
+
+          <select
+            class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3"
+            [(ngModel)]="selectedProduct"
+            name="selectedProduct"
+            (ngModelChange)="onProductChange()"
+            required>
+
+            <option value="">Selecciona producto</option>
+            <option *ngFor="let product of products" [value]="product">
+              {{ product }}
+            </option>
+
+          </select>
+        </div>
+
+        <!-- ✅ TALLA SOLO SI HAY VARIAS -->
+        <div *ngIf="availableTallas.length > 1">
+          <label class="mb-2 block text-sm font-medium text-slate-700">
+            Talla
+          </label>
+
+          <select
+            class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3"
+            [(ngModel)]="selectedTalla"
+            name="selectedTalla">
+
+            <option value="">Selecciona talla</option>
+            <option *ngFor="let talla of availableTallas" [value]="talla">
+              {{ talla }}
+            </option>
+
+          </select>
+        </div>
+
+        <!-- CANTIDAD -->
+        <div>
+          <label class="mb-2 block text-sm font-medium text-slate-700">
+            Cantidad a retirar
+          </label>
+
+          <input
+            type="number"
+            min="1"
+            [(ngModel)]="withdrawQuantity"
+            name="withdrawQuantity"
+            class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3"
+            required />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full rounded-2xl bg-[#E98B09] px-4 py-3 text-white font-semibold hover:bg-[#CC7500]">
+          Retirar
+        </button>
+
+      </form>
+    </section>
+
+  </div>
+
+  <!-- ✅ TABLA -->
+  <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h2 class="text-xl font-semibold text-slate-900">Listado de stock</h2>
+
+    <div class="mt-4 flex justify-end">
+      <button
+        (click)="exportToExcel()"
+        class="rounded-2xl bg-emerald-600 px-4 py-2 text-white hover:bg-emerald-700">
+        Exportar Excel
+      </button>
+    </div>
+
+    <div class="mt-6 overflow-x-auto">
+      <table class="min-w-full divide-y divide-slate-200 text-sm">
+        <thead class="bg-slate-50">
+          <tr>
+            <th class="px-6 py-3">Producto</th>
+            <th class="px-6 py-3">Talla</th>
+            <th class="px-6 py-3">Cantidad</th>
+          </tr>
+        </thead>
+
+        <tbody class="divide-y divide-slate-200">
+          <tr *ngFor="let item of stockItems">
+            <td class="px-6 py-4">{{ item.producto }}</td>
+            <td class="px-6 py-4">
+              {{ item.talla || 'N/A' }}
+            </td>
+            <td class="px-6 py-4">{{ item.cantidad }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>

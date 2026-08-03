@@ -1,0 +1,79 @@
+<div class="space-y-6">
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h1 class="text-3xl font-bold text-slate-900">Usuarios</h1>
+      <p class="mt-2 text-slate-600">Lista de usuarios registrados en la base de datos.</p>
+    </div>
+    <button type="button" class="rounded-2xl bg-[#E98B09] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#CC7500]" (click)="openModal()">Agregar usuario</button>
+  </div>
+
+  <div *ngIf="errorMessage" class="rounded-3xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="loading" class="rounded-3xl border border-slate-200 bg-white p-6 text-slate-700">Cargando usuarios...</div>
+
+  <div *ngIf="!loading" class="overflow-x-auto rounded-3xl border border-slate-200 bg-white shadow-sm">
+    <table class="min-w-full divide-y divide-slate-200">
+      <thead class="bg-slate-50">
+        <tr>
+          <th class="px-6 py-3 text-left text-sm font-semibold text-slate-600">ID</th>
+          <th class="px-6 py-3 text-left text-sm font-semibold text-slate-600">Nombre</th>
+          <th class="px-6 py-3 text-left text-sm font-semibold text-slate-600">Apellido</th>
+          <th class="px-6 py-3 text-left text-sm font-semibold text-slate-600">Email</th>
+          <th class="px-6 py-3 text-left text-sm font-semibold text-slate-600">Área</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200 bg-white">
+        <tr *ngFor="let user of users">
+          <td class="px-6 py-4 text-sm text-slate-700">{{ user.id }}</td>
+          <td class="px-6 py-4 text-sm text-slate-700">{{ user.nombre }}</td>
+          <td class="px-6 py-4 text-sm text-slate-700">{{ user.apellido }}</td>
+          <td class="px-6 py-4 text-sm text-slate-700">{{ user.email }}</td>
+          <td class="px-6 py-4 text-sm text-slate-700"> SST</td>
+        </tr>
+        <tr *ngIf="users.length === 0 && !errorMessage">
+          <td class="px-6 py-8 text-center text-sm text-slate-500" colspan="5">No hay usuarios registrados.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="showModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4">
+    <div class="w-full max-w-lg rounded-3xl bg-white p-6 shadow-2xl">
+      <div class="mb-6 flex items-center justify-between">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Agregar usuario</h2>
+          <p class="mt-1 text-sm text-slate-500">Completa los datos para crear un nuevo usuario.</p>
+        </div>
+        <button type="button" class="text-slate-400 transition hover:text-slate-700" (click)="closeModal()">✕</button>
+      </div>
+
+      <form class="space-y-4" (ngSubmit)="saveUser()" #userForm="ngForm">
+        <div>
+          <label class="mb-2 block text-sm font-medium text-slate-700">Nombre</label>
+          <input class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 outline-none focus:border-orange-300 focus:ring-2 focus:ring-orange-200" type="text" name="nombre" [(ngModel)]="newUser.nombre" required />
+        </div>
+        <div>
+          <label class="mb-2 block text-sm font-medium text-slate-700">Apellido</label>
+          <input class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 outline-none focus:border-orange-300 focus:ring-2 focus:ring-orange-200" type="text" name="apellido" [(ngModel)]="newUser.apellido" required />
+        </div>
+        <div>
+          <label class="mb-2 block text-sm font-medium text-slate-700">Email</label>
+          <input class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 outline-none focus:border-orange-300 focus:ring-2 focus:ring-orange-200" type="email" name="email" [(ngModel)]="newUser.email" required />
+        </div>
+        <div>
+          <label class="mb-2 block text-sm font-medium text-slate-700">Contraseña</label>
+          <input class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 outline-none focus:border-orange-300 focus:ring-2 focus:ring-orange-200" type="password" name="password" [(ngModel)]="newUser.password" required />
+        </div>
+        <div *ngIf="modalMessage" class="rounded-2xl border p-3 text-sm" [ngClass]="modalType === 'success' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-rose-50 border-rose-200 text-rose-800'">
+          {{ modalMessage }}
+        </div>
+        <div class="flex justify-end gap-3 pt-3">
+          <button type="button" class="rounded-2xl border border-slate-300 px-5 py-3 text-slate-700 transition hover:bg-slate-100" (click)="closeModal()">Cancelar</button>
+          <button type="submit" class="rounded-2xl bg-[#E98B09] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#CC7500]" [disabled]="saving">{{ saving ? 'Guardando...' : 'Guardar usuario' }}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

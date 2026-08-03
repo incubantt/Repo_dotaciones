@@ -1,0 +1,100 @@
+:host {
+  display: block;
+}
+
+.form-section {
+  padding: 1.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.5rem;
+  background: #f8fafc;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .section-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .section-header button {
+    width: 100%;
+  }
+}
+
+.item-card {
+  padding: 1.25rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.25rem;
+  background: #ffffff;
+}
+
+.input-element {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-element:focus {
+  border-color: #fb923c;
+  box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.12);
+}
+
+.add-button,
+.save-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  padding: 0.7rem 1rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+
+.add-button {
+  background: #fb923c;
+  color: #ffffff;
+}
+
+.add-button:hover {
+  background: #f97316;
+}
+
+.save-button {
+  background: #16a34a;
+  color: #ffffff;
+  padding: 0.85rem 2rem;
+}
+
+.save-button:hover {
+  background: #15803d;
+}
+
+.remove-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 1rem;
+  border: 1px solid #d1d5db;
+}
+
+.remove-button:hover {
+  background: #f1f5f9;
+  color: #ef4444;
+}
